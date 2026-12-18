@@ -1,0 +1,19 @@
+{
+  "name": "Employee Onboarding Portal",
+  "budget_inr_per_month": 15000,
+  "description": "An HR-tech employee onboarding portal serving about 2,000 employees across 15 client companies, with secure document storage.",
+  "tech_stack": {
+    "frontend": "react",
+    "backend": "asp.net core web api",
+    "database": "azure sql database",
+    "storage": "azure blob storage",
+    "monitoring": "application insights",
+    "hosting": "azure"
+  },
+  "non_functional_requirements": [
+    "Security",
+    "High availability during business hours",
+    "7-year document retention for compliance"
+  ],
+  "expected_monthly_users": 2000
+}

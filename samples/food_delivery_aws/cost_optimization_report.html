@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost Optimization Report - Food Delivery App</title><style>
+:root{--ink:#1d2330;--muted:#5d6575;--line:#e3e6ec;--bg:#f6f7f9;--card:#fff;--accent:#2b5fd9;
+--good:#1a7f4b;--bad:#b42318;--warn:#a15c07}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+color:var(--ink);background:var(--bg)}main{max-width:1040px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 12px}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .label{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.card .value{font-size:22px;font-weight:600;margin-top:4px}.bad{color:var(--bad)}.good{color:var(--good)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fafbfc}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--accent);min-width:2px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.rec h3{margin:0 0 6px;font-size:16px}.tags span{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;
+background:#eef2fb;color:#2a3f73;margin:0 6px 6px 0}.tags span.low{background:#e7f5ee;color:var(--good)}
+.tags span.medium{background:#fdf3e3;color:var(--warn)}.tags span.high{background:#fdecea;color:var(--bad)}
+.rec ol{margin:8px 0 0;padding-left:20px}.assessment{background:var(--card);border-left:4px solid var(--accent);
+padding:12px 16px;border-radius:6px}footer{margin-top:40px;font-size:12px;color:var(--muted)}
+@media print{body{background:#fff}.card,.rec,table{break-inside:avoid}}
+</style></head>
+<body><main>
+<h1>Food Delivery App</h1>
+<div class="muted">Cloud cost optimization report &middot; billing period 2026-11
+&middot; generated 2026-12-18T07:15:44+00:00</div>
+<div class="cards">
+<div class="card"><div class="label">Monthly cost</div><div class="value">INR 48,780</div></div>
+<div class="card"><div class="label">Budget</div><div class="value">INR 50,000</div></div>
+<div class="card"><div class="label">Budget variance</div><div class="value good">INR 1,220 under</div></div>
+<div class="card"><div class="label">Potential savings</div><div class="value good">INR 21,300
+<span class="muted" style="font-size:14px">(43.67%)</span></div></div>
+<div class="card"><div class="label">Projected cost</div><div class="value">INR 27,480</div></div>
+</div>
+<h2>Overall assessment</h2><div class='assessment'>The bill of INR 48,780 is just under the INR 50,000 budget, leaving almost no headroom for growth. Networking (CDN and NAT Gateway) and always-on on-demand compute are the biggest levers: moving image delivery to a free CDN allowance, replacing the NAT Gateway, and committing steady EC2 and RDS usage could reduce spend by over 40% without weakening uptime or scalability.</div>
+<h2>Project profile</h2><table>
+<tr><th>Description</th><td>A scalable food delivery platform serving about 10,000 users per month, with image storage, uptime monitoring and basic analytics.</td></tr>
+<tr><th>Tech stack</th><td>backend: nodejs, database: postgresql, storage: object storage (images), monitoring: uptime and performance monitoring, analytics: basic user analytics, hosting: aws</td></tr><tr><th>Non-functional requirements</th><td>Scalability, Cost efficiency, Uptime monitoring</td></tr></table>
+<h2>Cost by service</h2>
+<table><tr><th>Service</th><th class="num">Monthly cost</th><th class="num">Share</th><th></th></tr><tr><td>EC2 &#9888;</td><td class='num'>INR 13,575</td><td class='num'>27.8%</td><td style='width:40%'><div class='bar' style='width:100.0%'></div></td></tr><tr><td>RDS &#9888;</td><td class='num'>INR 10,900</td><td class='num'>22.3%</td><td style='width:40%'><div class='bar' style='width:80.3%'></div></td></tr><tr><td>CloudFront</td><td class='num'>INR 7,055</td><td class='num'>14.5%</td><td style='width:40%'><div class='bar' style='width:52.0%'></div></td></tr><tr><td>CloudWatch</td><td class='num'>INR 4,750</td><td class='num'>9.7%</td><td style='width:40%'><div class='bar' style='width:35.0%'></div></td></tr><tr><td>NAT Gateway</td><td class='num'>INR 4,310</td><td class='num'>8.8%</td><td style='width:40%'><div class='bar' style='width:31.7%'></div></td></tr><tr><td>EBS</td><td class='num'>INR 2,365</td><td class='num'>4.8%</td><td style='width:40%'><div class='bar' style='width:17.4%'></div></td></tr><tr><td>Elastic Load Balancing</td><td class='num'>INR 2,110</td><td class='num'>4.3%</td><td style='width:40%'><div class='bar' style='width:15.5%'></div></td></tr><tr><td>S3</td><td class='num'>INR 1,370</td><td class='num'>2.8%</td><td style='width:40%'><div class='bar' style='width:10.1%'></div></td></tr><tr><td>Data Transfer</td><td class='num'>INR 1,360</td><td class='num'>2.8%</td><td style='width:40%'><div class='bar' style='width:10.0%'></div></td></tr><tr><td>Lambda</td><td class='num'>INR 420</td><td class='num'>0.9%</td><td style='width:40%'><div class='bar' style='width:3.1%'></div></td></tr><tr><td>SES</td><td class='num'>INR 415</td><td class='num'>0.9%</td><td style='width:40%'><div class='bar' style='width:3.1%'></div></td></tr><tr><td>Route 53</td><td class='num'>INR 150</td><td class='num'>0.3%</td><td style='width:40%'><div class='bar' style='width:1.1%'></div></td></tr></table>
+<p class="muted">&#9888; = high-cost service (&ge; 15% of the monthly bill)</p>
+<h2>Cost by category</h2>
+<table><tr><th>Category</th><th class="num">Monthly cost</th><th class="num">Share</th></tr><tr><td>Networking</td><td class='num'>INR 14,985</td><td class='num'>30.7%</td></tr><tr><td>Compute</td><td class='num'>INR 13,995</td><td class='num'>28.7%</td></tr><tr><td>Database</td><td class='num'>INR 10,900</td><td class='num'>22.3%</td></tr><tr><td>Monitoring</td><td class='num'>INR 4,750</td><td class='num'>9.7%</td></tr><tr><td>Storage</td><td class='num'>INR 3,735</td><td class='num'>7.7%</td></tr><tr><td>Other</td><td class='num'>INR 415</td><td class='num'>0.9%</td></tr></table>
+<h2>Recommendations (9, 1 high impact)</h2>
+
+<div class="rec"><h3>1. Serve images through a free-tier CDN with WebP compression</h3>
+<div class="tags"><span>CloudFront</span><span>free tier</span>
+<span class="medium">effort: medium</span>
+<span class="low">risk: low</span></div>
+<p>500 GB/month of image traffic fits within CloudFront&#x27;s always-free data transfer allowance or Cloudflare&#x27;s free CDN plan. Converting images to WebP and setting long cache TTLs further cuts transfer volume.</p>
+<p><strong>Current:</strong> INR 7,055 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 5,000/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS, Cloudflare</p>
+<ol><li>Check the account&#x27;s CloudFront free allowance and current monthly transfer</li><li>Convert menu images to WebP/AVIF in the existing Lambda resize function</li><li>Set Cache-Control max-age of 30 days on immutable image keys</li><li>Optionally front the bucket with Cloudflare&#x27;s free plan and compare egress for one month</li></ol></div>
+<div class="rec"><h3>2. Commit steady API servers to a 1-year Compute Savings Plan</h3>
+<div class="tags"><span>EC2</span><span>savings plan</span>
+<span class="low">effort: low</span>
+<span class="low">risk: low</span></div>
+<p>The two API instances run 24x7, so on-demand pricing wastes roughly 30%. A 1-year no-upfront Compute Savings Plan (or Azure Reserved VM / GCP committed-use discount) keeps flexibility while cutting the hourly rate.</p>
+<p><strong>Current:</strong> INR 13,575 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 3,250/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS, Azure, GCP</p>
+<ol><li>Review 30 days of EC2 usage in Cost Explorer to size the commitment</li><li>Purchase a 1-year no-upfront Compute Savings Plan covering the baseline hourly spend</li><li>Track savings-plan utilisation weekly and keep spiky capacity on-demand</li></ol></div>
+<div class="rec"><h3>3. Replace NAT Gateway traffic with VPC endpoints and a NAT instance</h3>
+<div class="tags"><span>NAT Gateway</span><span>architecture</span>
+<span class="medium">effort: medium</span>
+<span class="medium">risk: medium</span></div>
+<p>Most NAT traffic goes to AWS services and a few external APIs. Gateway VPC endpoints for S3 are free, and a small t4g.nano NAT instance (e.g. the open-source fck-nat AMI) handles the remaining low-volume egress at a fraction of the NAT Gateway hourly and per-GB charges.</p>
+<p><strong>Current:</strong> INR 4,310 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 3,200/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS, Azure, GCP, Open Source</p>
+<ol><li>Enable VPC Flow Logs for a week to see which destinations use the NAT Gateway</li><li>Add a free S3 gateway endpoint and interface endpoints only where traffic justifies them</li><li>Launch a t4g.nano NAT instance with auto-recovery and update private route tables</li><li>Delete the NAT Gateway after verifying payment and maps API calls still work</li></ol></div>
+<div class="rec"><h3>4. Move logs and dashboards to Prometheus, Grafana and Loki</h3>
+<div class="tags"><span>CloudWatch</span><span>open source</span>
+<span class="medium">effort: medium</span>
+<span class="low">risk: low</span></div>
+<p>Logs are kept forever and custom metrics are billed per metric. Setting a 14-day retention and shipping metrics and logs to a self-hosted Prometheus + Grafana + Loki stack (or Grafana Cloud&#x27;s free tier) keeps uptime monitoring while removing most CloudWatch charges.</p>
+<p><strong>Current:</strong> INR 4,750 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 3,000/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> Open Source, AWS, Azure, GCP</p>
+<ol><li>Set CloudWatch Logs retention to 14 days on all log groups immediately</li><li>Deploy Prometheus, Grafana and Loki on a small instance or use the Grafana Cloud free tier</li><li>Recreate uptime checks with Blackbox Exporter and alerts in Alertmanager</li><li>Remove unused custom metrics and Synthetics canaries from CloudWatch</li></ol></div>
+<div class="rec"><h3>5. Right-size and schedule the API and worker instances</h3>
+<div class="tags"><span>EC2</span><span>right sizing</span>
+<span class="medium">effort: medium</span>
+<span class="medium">risk: medium</span></div>
+<p>The second API server averages 12% CPU and the worker is idle overnight. Moving to Graviton t4g instances in an auto-scaling group with a minimum of one API node, and scheduling the worker, reduces compute hours without affecting peak-time scalability.</p>
+<p><strong>Current:</strong> INR 13,575 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 2,700/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS, Azure, GCP</p>
+<ol><li>Rebuild the Node.js AMI for arm64 and load-test on t4g.large</li><li>Put API servers in an Auto Scaling group (min 1, max 3) behind the existing ALB</li><li>Scale the worker to zero between 01:00 and 06:00 with a scheduled action</li><li>Compare p95 latency and CPU after two weeks</li></ol></div>
+<div class="rec"><h3>6. Reserve the PostgreSQL RDS instance for one year</h3>
+<div class="tags"><span>RDS</span><span>reserved instances</span>
+<span class="low">effort: low</span>
+<span class="low">risk: low</span></div>
+<p>The Multi-AZ db.t3.medium runs continuously and is required for uptime. A 1-year reserved instance keeps the same high-availability setup at a roughly 30% lower hourly rate; Azure Database for PostgreSQL and Cloud SQL offer equivalent reservations.</p>
+<p><strong>Current:</strong> INR 10,900 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 2,600/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS, Azure, GCP</p>
+<ol><li>Confirm the instance class is correctly sized using Performance Insights</li><li>Purchase a 1-year no-upfront Multi-AZ reserved DB instance for db.t3.medium PostgreSQL</li><li>Set a calendar reminder to review the reservation before renewal</li></ol></div>
+<div class="rec"><h3>7. Migrate EBS volumes from gp2 to gp3 and remove unused space</h3>
+<div class="tags"><span>EBS</span><span>optimization</span>
+<span class="low">effort: low</span>
+<span class="low">risk: low</span></div>
+<p>gp3 volumes cost about 20% less than gp2 for the same size with better baseline performance, and the worker&#x27;s oversized data volume can be shrunk when it is rebuilt.</p>
+<p><strong>Current:</strong> INR 2,365 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 600/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS</p>
+<ol><li>Snapshot all volumes</li><li>Modify each volume type from gp2 to gp3 in place (no downtime)</li><li>Rebuild the worker with a smaller root volume during the Graviton migration</li></ol></div>
+<div class="rec"><h3>8. Cache API responses at the CDN to cut EC2 egress</h3>
+<div class="tags"><span>Data Transfer</span><span>caching</span>
+<span class="low">effort: low</span>
+<span class="low">risk: low</span></div>
+<p>Menus and restaurant listings change rarely but are served straight from EC2. Caching these GET endpoints at the CDN for a few minutes moves egress to the cheaper CDN path and lowers API load.</p>
+<p><strong>Current:</strong> INR 1,360 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 500/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS, GCP, Cloudflare</p>
+<ol><li>Identify cacheable GET endpoints (menus, restaurant lists)</li><li>Add Cache-Control headers with a 5-minute TTL and route them through the CDN</li><li>Monitor cache hit ratio and EC2 data-transfer-out for a month</li></ol></div>
+<div class="rec"><h3>9. Enable S3 Intelligent-Tiering for menu images</h3>
+<div class="tags"><span>S3</span><span>storage tiering</span>
+<span class="low">effort: low</span>
+<span class="low">risk: low</span></div>
+<p>Most dish images are rarely fetched after the first weeks. Intelligent-Tiering (or GCS Autoclass / Azure Blob cool tier) moves cold objects automatically without retrieval fees, and WebP conversion shrinks the stored volume.</p>
+<p><strong>Current:</strong> INR 1,370 &nbsp;|&nbsp; <strong>Potential savings:</strong>
+<span class="good">INR 450/month</span> &nbsp;|&nbsp; <strong>Providers:</strong> AWS, GCP, Azure</p>
+<ol><li>Add a lifecycle rule transitioning objects older than 30 days to Intelligent-Tiering</li><li>Delete orphaned originals once WebP versions exist</li><li>Review storage-class metrics in S3 Storage Lens monthly</li></ol></div>
+<p class="muted">total_potential_savings caps overlapping recommendations at each service&#x27;s current cost; gross_potential_savings is the uncapped sum.</p>
+<footer>Generated by AI-Powered Cloud Cost Optimizer &middot; model: claude-opus-5-5 (Claude acting as the LLM during development)
+&middot; billing format: AWS. Billing data is synthetic.</footer>
+</main></body></html>

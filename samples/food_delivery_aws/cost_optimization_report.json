@@ -1,0 +1,247 @@
+{
+  "project_name": "Food Delivery App",
+  "generated_at": "2026-12-18T07:15:44+00:00",
+  "analysis": {
+    "total_monthly_cost": 48780,
+    "budget": 50000,
+    "budget_variance": -1220,
+    "service_costs": {
+      "EC2": 13575,
+      "RDS": 10900,
+      "CloudFront": 7055,
+      "CloudWatch": 4750,
+      "NAT Gateway": 4310,
+      "EBS": 2365,
+      "Elastic Load Balancing": 2110,
+      "S3": 1370,
+      "Data Transfer": 1360,
+      "Lambda": 420,
+      "SES": 415,
+      "Route 53": 150
+    },
+    "high_cost_services": {
+      "EC2": 13575,
+      "RDS": 10900
+    },
+    "is_over_budget": false,
+    "budget_utilization_pct": 97.56,
+    "costs_by_category": {
+      "networking": 14985,
+      "compute": 13995,
+      "database": 10900,
+      "monitoring": 4750,
+      "storage": 3735,
+      "other": 415
+    },
+    "costs_by_region": {
+      "ap-south-1": 41575,
+      "global": 7205
+    },
+    "billing_period": [
+      "2026-11"
+    ],
+    "billing_records": 17,
+    "currency": "INR"
+  },
+  "recommendations": [
+    {
+      "title": "Serve images through a free-tier CDN with WebP compression",
+      "service": "CloudFront",
+      "current_cost": 7055,
+      "potential_savings": 5000,
+      "recommendation_type": "free_tier",
+      "description": "500 GB/month of image traffic fits within CloudFront's always-free data transfer allowance or Cloudflare's free CDN plan. Converting images to WebP and setting long cache TTLs further cuts transfer volume.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Check the account's CloudFront free allowance and current monthly transfer",
+        "Convert menu images to WebP/AVIF in the existing Lambda resize function",
+        "Set Cache-Control max-age of 30 days on immutable image keys",
+        "Optionally front the bucket with Cloudflare's free plan and compare egress for one month"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Commit steady API servers to a 1-year Compute Savings Plan",
+      "service": "EC2",
+      "current_cost": 13575,
+      "potential_savings": 3250,
+      "recommendation_type": "savings_plan",
+      "description": "The two API instances run 24x7, so on-demand pricing wastes roughly 30%. A 1-year no-upfront Compute Savings Plan (or Azure Reserved VM / GCP committed-use discount) keeps flexibility while cutting the hourly rate.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review 30 days of EC2 usage in Cost Explorer to size the commitment",
+        "Purchase a 1-year no-upfront Compute Savings Plan covering the baseline hourly spend",
+        "Track savings-plan utilisation weekly and keep spiky capacity on-demand"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Replace NAT Gateway traffic with VPC endpoints and a NAT instance",
+      "service": "NAT Gateway",
+      "current_cost": 4310,
+      "potential_savings": 3200,
+      "recommendation_type": "architecture",
+      "description": "Most NAT traffic goes to AWS services and a few external APIs. Gateway VPC endpoints for S3 are free, and a small t4g.nano NAT instance (e.g. the open-source fck-nat AMI) handles the remaining low-volume egress at a fraction of the NAT Gateway hourly and per-GB charges.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Enable VPC Flow Logs for a week to see which destinations use the NAT Gateway",
+        "Add a free S3 gateway endpoint and interface endpoints only where traffic justifies them",
+        "Launch a t4g.nano NAT instance with auto-recovery and update private route tables",
+        "Delete the NAT Gateway after verifying payment and maps API calls still work"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Move logs and dashboards to Prometheus, Grafana and Loki",
+      "service": "CloudWatch",
+      "current_cost": 4750,
+      "potential_savings": 3000,
+      "recommendation_type": "open_source",
+      "description": "Logs are kept forever and custom metrics are billed per metric. Setting a 14-day retention and shipping metrics and logs to a self-hosted Prometheus + Grafana + Loki stack (or Grafana Cloud's free tier) keeps uptime monitoring while removing most CloudWatch charges.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Set CloudWatch Logs retention to 14 days on all log groups immediately",
+        "Deploy Prometheus, Grafana and Loki on a small instance or use the Grafana Cloud free tier",
+        "Recreate uptime checks with Blackbox Exporter and alerts in Alertmanager",
+        "Remove unused custom metrics and Synthetics canaries from CloudWatch"
+      ],
+      "cloud_providers": [
+        "Open Source",
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Right-size and schedule the API and worker instances",
+      "service": "EC2",
+      "current_cost": 13575,
+      "potential_savings": 2700,
+      "recommendation_type": "right_sizing",
+      "description": "The second API server averages 12% CPU and the worker is idle overnight. Moving to Graviton t4g instances in an auto-scaling group with a minimum of one API node, and scheduling the worker, reduces compute hours without affecting peak-time scalability.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Rebuild the Node.js AMI for arm64 and load-test on t4g.large",
+        "Put API servers in an Auto Scaling group (min 1, max 3) behind the existing ALB",
+        "Scale the worker to zero between 01:00 and 06:00 with a scheduled action",
+        "Compare p95 latency and CPU after two weeks"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Reserve the PostgreSQL RDS instance for one year",
+      "service": "RDS",
+      "current_cost": 10900,
+      "potential_savings": 2600,
+      "recommendation_type": "reserved_instances",
+      "description": "The Multi-AZ db.t3.medium runs continuously and is required for uptime. A 1-year reserved instance keeps the same high-availability setup at a roughly 30% lower hourly rate; Azure Database for PostgreSQL and Cloud SQL offer equivalent reservations.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Confirm the instance class is correctly sized using Performance Insights",
+        "Purchase a 1-year no-upfront Multi-AZ reserved DB instance for db.t3.medium PostgreSQL",
+        "Set a calendar reminder to review the reservation before renewal"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Migrate EBS volumes from gp2 to gp3 and remove unused space",
+      "service": "EBS",
+      "current_cost": 2365,
+      "potential_savings": 600,
+      "recommendation_type": "optimization",
+      "description": "gp3 volumes cost about 20% less than gp2 for the same size with better baseline performance, and the worker's oversized data volume can be shrunk when it is rebuilt.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Snapshot all volumes",
+        "Modify each volume type from gp2 to gp3 in place (no downtime)",
+        "Rebuild the worker with a smaller root volume during the Graviton migration"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Cache API responses at the CDN to cut EC2 egress",
+      "service": "Data Transfer",
+      "current_cost": 1360,
+      "potential_savings": 500,
+      "recommendation_type": "caching",
+      "description": "Menus and restaurant listings change rarely but are served straight from EC2. Caching these GET endpoints at the CDN for a few minutes moves egress to the cheaper CDN path and lowers API load.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Identify cacheable GET endpoints (menus, restaurant lists)",
+        "Add Cache-Control headers with a 5-minute TTL and route them through the CDN",
+        "Monitor cache hit ratio and EC2 data-transfer-out for a month"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "GCP",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Enable S3 Intelligent-Tiering for menu images",
+      "service": "S3",
+      "current_cost": 1370,
+      "potential_savings": 450,
+      "recommendation_type": "storage_tiering",
+      "description": "Most dish images are rarely fetched after the first weeks. Intelligent-Tiering (or GCS Autoclass / Azure Blob cool tier) moves cold objects automatically without retrieval fees, and WebP conversion shrinks the stored volume.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Add a lifecycle rule transitioning objects older than 30 days to Intelligent-Tiering",
+        "Delete orphaned originals once WebP versions exist",
+        "Review storage-class metrics in S3 Storage Lens monthly"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "GCP",
+        "Azure"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 21300,
+    "savings_percentage": 43.67,
+    "recommendations_count": 9,
+    "high_impact_recommendations": 1,
+    "gross_potential_savings": 21300,
+    "projected_monthly_cost": 27480,
+    "projected_within_budget": true,
+    "savings_note": "total_potential_savings caps overlapping recommendations at each service's current cost; gross_potential_savings is the uncapped sum."
+  },
+  "overall_assessment": "The bill of INR 48,780 is just under the INR 50,000 budget, leaving almost no headroom for growth. Networking (CDN and NAT Gateway) and always-on on-demand compute are the biggest levers: moving image delivery to a free CDN allowance, replacing the NAT Gateway, and committing steady EC2 and RDS usage could reduce spend by over 40% without weakening uptime or scalability.",
+  "metadata": {
+    "llm_model": "claude-opus-5-5 (Claude acting as the LLM during development)",
+    "billing_cloud_provider": "aws",
+    "recommendation_attempts": 1
+  }
+}

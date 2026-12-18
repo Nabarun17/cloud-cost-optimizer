@@ -1,0 +1,203 @@
+{
+  "project_name": "Employee Onboarding Portal",
+  "generated_at": "2026-12-18T07:16:46+00:00",
+  "analysis": {
+    "total_monthly_cost": 19915,
+    "budget": 15000,
+    "budget_variance": 4915,
+    "service_costs": {
+      "App Service": 6060,
+      "Azure SQL Database": 2910,
+      "Azure Front Door": 2905,
+      "Virtual Machines": 2520,
+      "Log Analytics": 1830,
+      "Blob Storage": 850,
+      "Managed Disks": 850,
+      "Static Web Apps": 750,
+      "Bandwidth": 560,
+      "Application Insights": 350,
+      "Azure Functions": 180,
+      "Azure DNS": 90,
+      "Key Vault": 60
+    },
+    "high_cost_services": {
+      "App Service": 6060
+    },
+    "is_over_budget": true,
+    "budget_utilization_pct": 132.77,
+    "costs_by_category": {
+      "compute": 9510,
+      "networking": 3555,
+      "database": 2910,
+      "monitoring": 2180,
+      "storage": 1700,
+      "other": 60
+    },
+    "costs_by_region": {
+      "centralindia": 16920,
+      "global": 2995
+    },
+    "billing_period": [
+      "2026-11"
+    ],
+    "billing_records": 15,
+    "currency": "INR"
+  },
+  "recommendations": [
+    {
+      "title": "Move the API to a Linux App Service plan sized for the load",
+      "service": "App Service",
+      "current_cost": 6060,
+      "potential_savings": 2900,
+      "recommendation_type": "right_sizing",
+      "description": "ASP.NET Core runs natively on Linux, where App Service plans are considerably cheaper than Windows. A Premium v3 P0v3 Linux plan gives more memory than S1 Windows for 2,000 users at roughly half the price, and keeps deployment slots for safe releases.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Confirm the API has no Windows-only dependencies and build a linux-x64 container or zip package",
+        "Create a P0v3 Linux plan and deploy the API to a staging slot",
+        "Run a load test simulating peak onboarding hours",
+        "Swap traffic to the Linux plan and delete the S1 Windows plan"
+      ],
+      "cloud_providers": [
+        "Azure",
+        "AWS",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Replace Azure Front Door with Cloudflare's free plan",
+      "service": "Azure Front Door",
+      "current_cost": 2905,
+      "potential_savings": 2600,
+      "recommendation_type": "free_tier",
+      "description": "For a single-region portal with modest traffic, the Front Door Standard base fee dominates the bill. Cloudflare's free plan provides TLS, DDoS protection, caching and basic WAF managed rules; keep App Service access restrictions so only Cloudflare IPs can reach the origin.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Move the portal's DNS zone to Cloudflare and enable proxying for the app hostnames",
+        "Turn on the free managed WAF rules and 'Always use HTTPS'",
+        "Restrict App Service inbound traffic to Cloudflare IP ranges",
+        "Remove Azure Front Door after a week of verified traffic"
+      ],
+      "cloud_providers": [
+        "Cloudflare",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Auto-shutdown the admin jumpbox outside working hours",
+      "service": "Virtual Machines",
+      "current_cost": 2520,
+      "potential_savings": 2200,
+      "recommendation_type": "scheduling",
+      "description": "The jumpbox is used about five hours a week but billed 730 hours a month. Deallocating it on a schedule and starting it on demand (or replacing it with just-in-time access) removes almost all of its compute cost; AWS Instance Scheduler and GCP instance schedules offer the same pattern.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Enable the VM auto-shutdown policy at 19:00 IST daily",
+        "Give admins a Start VM runbook or just-in-time VM access in Defender for Cloud",
+        "Review sign-in logs after a month and delete the VM if it is rarely needed"
+      ],
+      "cloud_providers": [
+        "Azure",
+        "AWS",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Cut log ingestion and move debug logs to Grafana Loki",
+      "service": "Log Analytics",
+      "current_cost": 1830,
+      "potential_savings": 1300,
+      "recommendation_type": "open_source",
+      "description": "Debug-level application logs are ingested into Log Analytics at pay-as-you-go rates. Lowering the production log level, enabling sampling in Application Insights and sending verbose logs to a self-hosted Grafana Loki (or Grafana Cloud free tier) keeps troubleshooting data at far lower cost.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Set the production minimum log level to Information and enable adaptive sampling",
+        "Apply a daily ingestion cap with an alert at 80%",
+        "Ship debug logs to Grafana Loki via OpenTelemetry for short-term troubleshooting",
+        "Switch rarely queried tables to the Basic Logs plan"
+      ],
+      "cloud_providers": [
+        "Open Source",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Downgrade the jumpbox disk to Standard SSD",
+      "service": "Managed Disks",
+      "current_cost": 850,
+      "potential_savings": 550,
+      "recommendation_type": "optimization",
+      "description": "A Premium SSD is unnecessary for an occasionally used admin VM. A Standard SSD E6 disk costs about a third as much and is still billed while the VM is deallocated, so the saving compounds with the shutdown schedule.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Deallocate the jumpbox",
+        "Change the OS disk SKU from Premium SSD to Standard SSD",
+        "Start the VM and verify boot and admin tools"
+      ],
+      "cloud_providers": [
+        "Azure",
+        "AWS"
+      ]
+    },
+    {
+      "title": "Tier compliance documents to Cool and Archive storage",
+      "service": "Blob Storage",
+      "current_cost": 850,
+      "potential_savings": 450,
+      "recommendation_type": "storage_tiering",
+      "description": "Documents must be kept for seven years but are rarely read after onboarding. A lifecycle policy moving blobs to Cool after 30 days and Archive after 180 days meets the retention requirement at a fraction of Hot-tier cost; S3 Glacier and GCS Archive are the AWS and GCP equivalents.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Add a lifecycle rule: Cool after 30 days, Archive after 180 days, delete after 7 years",
+        "Enable a time-based immutability policy for compliance",
+        "Document the rehydration process and expected retrieval time for HR auditors"
+      ],
+      "cloud_providers": [
+        "Azure",
+        "AWS",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Reduce long-term SQL backup frequency",
+      "service": "Azure SQL Database",
+      "current_cost": 2910,
+      "potential_savings": 250,
+      "recommendation_type": "optimization",
+      "description": "Weekly long-term retention backups are kept on top of the built-in point-in-time restore. Monthly and yearly LTR backups satisfy most compliance policies and reduce backup storage charges.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Confirm the required backup cadence with the compliance team",
+        "Change the LTR policy to monthly backups for 12 months and yearly backups for 7 years",
+        "Verify a test restore from the new LTR backups"
+      ],
+      "cloud_providers": [
+        "Azure"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 10250,
+    "savings_percentage": 51.47,
+    "recommendations_count": 7,
+    "high_impact_recommendations": 3,
+    "gross_potential_savings": 10250,
+    "projected_monthly_cost": 9665,
+    "projected_within_budget": true,
+    "savings_note": "total_potential_savings caps overlapping recommendations at each service's current cost; gross_potential_savings is the uncapped sum."
+  },
+  "overall_assessment": "The portal costs INR 19,915 per month, about 33% over the INR 15,000 budget. Most of the overrun comes from fixed platform fees (Windows App Service, Front Door) and an always-on jumpbox; moving to a Linux plan, a free CDN/WAF tier and scheduled admin access would bring the bill well under budget while keeping security and 7-year retention intact.",
+  "metadata": {
+    "llm_model": "claude-opus-5-5 (Claude acting as the LLM during development)",
+    "billing_cloud_provider": "azure",
+    "recommendation_attempts": 1
+  }
+}

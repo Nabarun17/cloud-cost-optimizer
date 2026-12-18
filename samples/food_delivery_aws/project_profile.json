@@ -1,0 +1,19 @@
+{
+  "name": "Food Delivery App",
+  "budget_inr_per_month": 50000,
+  "description": "A scalable food delivery platform serving about 10,000 users per month, with image storage, uptime monitoring and basic analytics.",
+  "tech_stack": {
+    "backend": "nodejs",
+    "database": "postgresql",
+    "storage": "object storage (images)",
+    "monitoring": "uptime and performance monitoring",
+    "analytics": "basic user analytics",
+    "hosting": "aws"
+  },
+  "non_functional_requirements": [
+    "Scalability",
+    "Cost efficiency",
+    "Uptime monitoring"
+  ],
+  "expected_monthly_users": 10000
+}

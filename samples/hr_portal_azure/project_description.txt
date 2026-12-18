@@ -1,0 +1,3 @@
+Hi, we're a small HR-tech startup building an employee onboarding portal for around 2,000 employees across 15 client companies.
+Frontend is React, backend is ASP.NET Core Web API, and data lives in Azure SQL Database. Documents (offer letters, ID scans) go to blob storage. We host on Microsoft Azure in Central India and use Application Insights for monitoring.
+Monthly cloud budget is 15k rupees. It must be secure, highly available during business hours, and we need to keep documents for 7 years for compliance.
